@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Builder • Our 4 Months</title>
+    <meta name="description" content="Add photos, dates, captions, and export data.json." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="hearts" aria-hidden="true"></div>
+
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div class="title">Builder</div>
+          <div class="sub">Add moments, then export `data.json`</div>
+        </div>
+        <div class="pillrow">
+          <a class="pill" href="./index.html">Welcome</a>
+          <a class="pill" href="./preview.html">Preview</a>
+        </div>
+      </div>
+    </div>
+
+    <main class="builder">
+      <div class="container">
+        <section class="card">
+          <div style="padding:18px 18px 0;">
+            <div class="kicker">
+              <span class="dot" aria-hidden="true"></span>
+              <span>Private editing page</span>
+            </div>
+          </div>
+
+          <div class="grid2" style="padding: 16px;">
+            <section class="card form" style="box-shadow:none;">
+              <h2 style="margin:0 0 6px; font-size:18px;">Header</h2>
+              <div class="row">
+                <div>
+                  <label for="bTitle">Title</label>
+                  <input id="bTitle" placeholder="Our 4 Months" />
+                </div>
+                <div>
+                  <label for="bAccent">Accent color</label>
+                  <input id="bAccent" type="color" value="#ff4d8d" />
+                </div>
+              </div>
+              <label for="bSubtitle">Subtitle</label>
+              <input id="bSubtitle" placeholder="Four months of you — my favorite story." />
+
+              <div class="row">
+                <div>
+                  <label for="bFrom">From name</label>
+                  <input id="bFrom" placeholder="Your name" />
+                </div>
+                <div>
+                  <label for="bTo">To name</label>
+                  <input id="bTo" placeholder="Her name" />
+                </div>
+              </div>
+
+              <hr class="divider" />
+
+              <h2 style="margin:12px 0 6px; font-size:18px;">Add a moment</h2>
+              <div class="row">
+                <div>
+                  <label for="mDate">Date</label>
+                  <input id="mDate" type="date" />
+                </div>
+                <div>
+                  <label for="mFile">Photo (file)</label>
+                  <input id="mFile" type="file" accept="image/*" />
+                </div>
+              </div>
+
+              <label for="mUrl">Photo (URL) — optional instead of file</label>
+              <input id="mUrl" placeholder="https://..." />
+
+              <label for="mCaption">Caption</label>
+              <textarea id="mCaption" placeholder="Write something cute..." maxlength="800"></textarea>
+
+              <div class="cta-row">
+                <button id="addMoment" class="btn primary" type="button">Add moment</button>
+                <button id="openPreview" class="btn" type="button">Open preview (from my local edits)</button>
+              </div>
+
+              <div class="hint">
+                If you use file uploads here, the image will be saved into your exported <code>data.json</code> as a Data URL.
+                That’s easiest for sharing, but it can make the file large.
+              </div>
+
+              <hr class="divider" />
+
+              <h2 style="margin:12px 0 6px; font-size:18px;">Final note</h2>
+              <label for="bFinalTitle">Final title</label>
+              <input id="bFinalTitle" placeholder="Happy 4 Months" />
+              <label for="bFinalMessage">Final message</label>
+              <textarea id="bFinalMessage" placeholder="Your final message..."></textarea>
+
+              <div class="cta-row">
+                <button id="exportJson" class="btn secondary" type="button">Export data.json</button>
+                <label class="btn" style="cursor:pointer;">
+                  Import data.json
+                  <input id="importJson" type="file" accept="application/json" style="display:none;" />
+                </label>
+                <button id="resetLocal" class="btn" type="button" title="Resets only your local browser storage">Reset local</button>
+              </div>
+            </section>
+
+            <aside class="card list" style="box-shadow:none;">
+              <div class="list-head">
+                <div>
+                  <h2>Moments</h2>
+                  <div id="countMoments" class="tiny">0 moments</div>
+                </div>
+                <a class="btn small" href="./preview.html" title="Preview using data.json on disk">Preview (data.json)</a>
+              </div>
+              <div id="listCards" class="list-cards"></div>
+              <div class="hint">
+                Reorder with Up/Down. Delete removes the moment from your local builder state.
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="./app.js"></script>
+    <script>
+      window.FourMonths.initBuilder();
+    </script>
+  </body>
+</html>
+

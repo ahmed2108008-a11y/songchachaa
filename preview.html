@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Preview • Our 4 Months</title>
+    <meta name="description" content="A romantic little timeline of moments." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="hearts" aria-hidden="true"></div>
+
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div id="brandTitle" class="title">Our 4 Months</div>
+          <div id="brandSub" class="sub">A tiny love timeline</div>
+        </div>
+        <div class="pillrow">
+          <a class="pill" href="./index.html">Welcome</a>
+        </div>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div class="container hero-grid">
+        <section class="card hero-main">
+          <div class="kicker">
+            <span class="dot" aria-hidden="true"></span>
+            <span>4 months, infinite love</span>
+          </div>
+          <h1 id="heroTitle">For My Love</h1>
+          <p id="heroLead" class="lead"></p>
+
+          <div class="cta-row">
+            <button class="btn primary" type="button" id="kissBtn">Send a heart</button>
+            <a class="btn" href="#moments">Scroll our moments</a>
+          </div>
+        </section>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container">
+        <h2 id="moments" style="margin:0; font-size: 22px;">Our moments</h2>
+        <div id="timeline" class="timeline" aria-live="polite"></div>
+
+        <section class="card note">
+          <h2 id="noteTitle">Happy 4 Months</h2>
+          <p id="noteMessage"></p>
+        </section>
+
+        <section class="card countdown-card" aria-live="polite">
+          <p class="countdown-label">Together since 22 October 2025</p>
+          <div class="countdown-grid">
+            <div class="countdown-item">
+              <span id="countYears" class="countdown-value">0</span>
+              <span class="countdown-unit">Years</span>
+            </div>
+            <div class="countdown-item">
+              <span id="countMonths" class="countdown-value">0</span>
+              <span class="countdown-unit">Months</span>
+            </div>
+            <div class="countdown-item">
+              <span id="countDays" class="countdown-value">0</span>
+              <span class="countdown-unit">Days</span>
+            </div>
+            <div class="countdown-item">
+              <span id="countHours" class="countdown-value">0</span>
+              <span class="countdown-unit">Hours</span>
+            </div>
+            <div class="countdown-item">
+              <span id="countMinutes" class="countdown-value">0</span>
+              <span class="countdown-unit">Minutes</span>
+            </div>
+            <div class="countdown-item">
+              <span id="countSeconds" class="countdown-value">0</span>
+              <span class="countdown-unit">Seconds</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="footer">
+          Made with love. (Tip: press <kbd>Esc</kbd> to close photos.)
+        </div>
+      </div>
+    </main>
+
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Photo preview">
+      <div class="modal-card">
+        <div class="modal-top">
+          <div id="modalTitle" class="modal-title">Photo</div>
+          <button id="modalClose" class="btn small" type="button">Close</button>
+        </div>
+        <div class="modal-body">
+          <img id="modalImg" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+    <script>
+      window.FourMonths.initPreview();
+
+      const kissBtn = document.getElementById("kissBtn");
+      kissBtn?.addEventListener("click", (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        const x = r.left + r.width / 2;
+        const y = r.top + r.height / 2;
+        window.setTimeout(() => (e.currentTarget.textContent = "Kiss sent 💋"), 0);
+        window.setTimeout(() => (e.currentTarget.textContent = "Send a kiss"), 1300);
+        window.FourMonths.burstHearts({ count: 26, x, y });
+      });
+
+      (function countdownSince() {
+        const start = new Date("2025-10-22T00:00:00");
+        const ids = { years: "countYears", months: "countMonths", days: "countDays", hours: "countHours", minutes: "countMinutes", seconds: "countSeconds" };
+
+        function update() {
+          const now = new Date();
+          if (now < start) return;
+
+          let s = now.getSeconds() - start.getSeconds();
+          let m = now.getMinutes() - start.getMinutes();
+          let h = now.getHours() - start.getHours();
+          let d = now.getDate() - start.getDate();
+          let mo = now.getMonth() - start.getMonth();
+          let y = now.getFullYear() - start.getFullYear();
+
+          if (s < 0) { s += 60; m--; }
+          if (m < 0) { m += 60; h--; }
+          if (h < 0) { h += 24; d--; }
+          if (d < 0) {
+            mo--;
+            d += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+          }
+          if (mo < 0) { mo += 12; y--; }
+
+          const el = (id) => document.getElementById(id);
+          if (el(ids.years)) el(ids.years).textContent = y;
+          if (el(ids.months)) el(ids.months).textContent = mo;
+          if (el(ids.days)) el(ids.days).textContent = d;
+          if (el(ids.hours)) el(ids.hours).textContent = h;
+          if (el(ids.minutes)) el(ids.minutes).textContent = m;
+          if (el(ids.seconds)) el(ids.seconds).textContent = s;
+        }
+
+        update();
+        setInterval(update, 1000);
+      })();
+    </script>
+  </body>
+</html>
+

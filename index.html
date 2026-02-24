@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Our 4 Months</title>
+    <meta name="description" content="A romantic little website to celebrate 4 months." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="hearts" aria-hidden="true"></div>
+
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div class="title">Our 4 Months</div>
+          <div class="sub">A tiny love timeline</div>
+        </div>
+        <div class="pillrow">
+          <a class="pill" href="./preview.html">Preview</a>
+          <a class="pill" href="./builder.html">Builder</a>
+        </div>
+      </div>
+    </div>
+
+    <main class="welcome">
+      <section class="card welcome-card">
+        <div class="kicker" style="margin:0 auto; width:max-content;">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Tap anywhere for hearts</span>
+        </div>
+
+        <h1 class="welcome-title">Happy 4 Months</h1>
+        <p class="welcome-sub">
+          I made you a small place on the internet where our moments live.
+          <br />
+          Are you ready?
+        </p>
+
+        <div class="start-wrap">
+          <button id="startBtn" class="btn primary bounce" type="button">Let’s start</button>
+          <button id="editBtn" class="btn secondary" type="button" title="Only for you (the creator)">I want to edit</button>
+        </div>
+
+        <hr class="divider" />
+
+        <p class="tiny" style="margin:14px auto 0; max-width: 70ch;">
+          Creator tip: use the Builder to add photos, dates and captions, then export a new
+          <code style="color:#ffe8f2;">data.json</code> so the Preview page shows your real story.
+        </p>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+    <script>
+      window.FourMonths.initWelcome();
+    </script>
+  </body>
+</html>
+
